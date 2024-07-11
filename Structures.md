@@ -139,12 +139,20 @@ Stringifies the protocol of the URL to one of the following:
 std::string stringifyProtocol() const
 ```
 
-### HttpInfo::URL::stringifyHost()
+### HttpInfo::URL::stringifyQuery()
 
 Stringifies the query string of the URL to a formatted JSON string.
 
 ```cpp
 std::string stringifyQuery() const
+```
+
+### HttpInfo::URL::getPortHost()
+
+Formats the host with the port if it is not the default port for the protocol or is a localhost.
+
+```cpp
+std::string getPortHost() const
 ```
 
 ### HttpInfo::URL::getOrigin()
