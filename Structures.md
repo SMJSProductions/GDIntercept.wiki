@@ -281,7 +281,10 @@ std::string stringifyHeaders() const
 
 Stringifies the status code of the response to either the integer code or one of the following error codes:
 
-- `Request Error`
+- `No response available yet` (0)
+- `Request Error` (-1)
+- `Request Timeout` (-2)
+- `Request Cancelled` (-3)
 
 ```cpp
 std::string stringifyStatusCode() const
