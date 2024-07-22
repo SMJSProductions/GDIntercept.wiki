@@ -85,14 +85,6 @@ Checks if the response has been received.
 void responseReceived() const
 ```
 
-### HttpInfo::resetCache()
-
-Resets the cached content conversion of the request and response body.
-
-```cpp
-void resetCache()
-```
-
 ### HttpInfo::getID()
 
 ```cpp
@@ -223,24 +215,10 @@ std::string stringifyHeaders() const
 
 ### HttpInfo::Request::getBodyContent()
 
-Gets the raw body contents of the request.
+Gets the body contents of the request.
 
 ```cpp
-HttpInfo::HttpContent getBodyContent() const
-```
-
-Gets the body contents of the request and caches any conversions.
-
-```cpp
-HttpInfo::HttpContent getBodyContent(const bool raw)
-```
-
-### HttpInfo::Request::resetCache()
-
-Resets the body content cache of the request.
-
-```cpp
-void resetCache()
+HttpInfo::HttpContent getBodyContent(const bool raw = false) const
 ```
 
 ### HttpInfo::Request::getURL()
@@ -292,16 +270,10 @@ std::string stringifyStatusCode() const
 
 ### HttpInfo::Response::getResponseContent()
 
-Gets the raw response contents of the request.
+Gets the response contents of the request.
 
 ```cpp
-HttpInfo::HttpContent getResponseContent() const
-```
-
-Gets the response contents of the request and caches any conversions.
-
-```cpp
-HttpInfo::HttpContent getResponseContent(const bool raw)
+HttpInfo::HttpContent getResponseContent(const bool raw = false) const
 ```
 
 ### HttpInfo::Response::received()
@@ -310,14 +282,6 @@ Checks if the response has been received.
 
 ```cpp
 bool received() const
-```
-
-### HttpInfo::Response::resetCache()
-
-Resets the response content cache of the request.
-
-```cpp
-void resetCache()
 ```
 
 ### HttpInfo::Response::getHeaders()
