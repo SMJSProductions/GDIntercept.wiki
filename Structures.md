@@ -51,7 +51,7 @@ HttpInfo::Response getResponse() const
 ### ProxyFilter::ProxyFilter()
 
 ```cpp
-ProxyFilter(const OriginFilter origin = ALL)
+ProxyFilter(const enums::OriginFilter origin = ALL_FILTER)
 ProxyFilter(const std::vector<std::string>& urlParts)
 ```
 
@@ -77,6 +77,14 @@ Checks if the request is paused by the proxy.
 bool isPaused() const
 ```
 
+### HttpInfo::isRepeat()
+
+Checks if the request is a repeat of a previous request by making use of the send button in the GDIntercept menu.
+
+```cpp
+bool isRepeat() const
+```
+
 ### HttpInfo::responseReceived()
 
 Checks if the response has been received.
@@ -89,6 +97,12 @@ void responseReceived() const
 
 ```cpp
 size_t getID() const
+```
+
+### HttpInfo::getState()
+
+```cpp
+enums::State getState() const
 ```
 
 ### HttpInfo::getRequest()
@@ -150,13 +164,13 @@ std::string getPortHost() const
 ### HttpInfo::URL::getOrigin()
   
 ```cpp
-HttpInfo::Origin getOrigin() const
+enums::Origin getOrigin() const
 ```
 
 ### HttpInfo::URL::getProtocol()
 
 ```cpp
-HttpInfo::Protocol getProtocol() const
+enums::Protocol getProtocol() const
 ```
 
 ### HttpInfo::URL::getMethod()
@@ -242,7 +256,7 @@ std::string getBody() const
 ### HttpInfo::Request::getContentType()
 
 ```cpp
-HttpInfo::ContentType getContentType() const
+enums::ContentType getContentType() const
 ```
 
 ## HttpInfo::Response
@@ -305,5 +319,5 @@ std::string getResponse() const
 ### HttpInfo::Response::getContentType()
 
 ```cpp
-HttpInfo::ContentType getContentType() const
+enums::ContentType getContentType() const
 ```

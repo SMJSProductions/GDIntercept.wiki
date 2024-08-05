@@ -1,17 +1,17 @@
 # Enums
 
-## OriginFilter
+## proxy::enums::OriginFilter
 
-- `GD`
-- `GD_CDN`
-- `ROBTOP_GAMES`
-- `NEWGROUNDS`
-- `GEODE`
-- `LOCALHOST`
-- `OTHER`
-- `ALL`
+- `GD_FILTER`
+- `GD_CDN_FILTER`
+- `ROBTOP_GAMES_FILTER`
+- `NEWGROUNDS_FILTER`
+- `GEODE_FILTER`
+- `LOCALHOST_FILTER`
+- `OTHER_FILTER`
+- `ALL_FILTER`
 
-## HttpInfo::ContentType
+## proxy::enums::ContentType
 
 - `FORM`
 - `JSON`
@@ -20,7 +20,7 @@
 - `BINARY`
 - `UNKNOWN_CONTENT`
 
-## HttpInfo::Origin
+## proxy::enums::Origin
 
 - `GD`
 - `GD_CDN`
@@ -30,8 +30,16 @@
 - `LOCALHOST`
 - `OTHER`
 
-## HttpInfo::Protocol
+## proxy::enums::Protocol
 
 - `HTTP`
 - `HTTPS`
 - `UNKNOWN_PROTOCOL`
+
+## proxy::enums::State
+
+- `PAUSED`
+- `IN_PROGRESS`
+- `COMPLETED`
+- `FAULTY`
+- `CANCELLED`

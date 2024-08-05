@@ -9,7 +9,7 @@ To make a simple request and response event listener just do the following:
 ```cpp
 #include <smjs.gdintercept/proxy/Proxy.hpp>
 
-using namespace proxy;
+using namespace proxy::prelude;
 
 $execute {
     new EventListener([=](const RequestEvent* event) {
@@ -33,7 +33,7 @@ You can also link your events to nodes to make use of the context:
 ```cpp
 #include <smjs.gdintercept/proxy/Proxy.hpp>
 
-using namespace proxy;
+using namespace proxy::prelude;
 
 class MyNode : public CCNode {
     bool init() override {
