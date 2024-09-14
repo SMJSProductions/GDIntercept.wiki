@@ -51,7 +51,7 @@ HttpInfo::Response getResponse() const
 ### ProxyFilter::ProxyFilter()
 
 ```cpp
-ProxyFilter(const enums::OriginFilter origin = ALL_FILTER)
+ProxyFilter(const enums::OriginFilter origin = OriginFilter::ALL_FILTER)
 ProxyFilter(const std::vector<std::string>& urlParts)
 ```
 
@@ -69,12 +69,52 @@ ProxyFilter(const std::vector<std::string>& urlParts)
 
 ## HttpInfo
 
+### HttpInfo::cancel()
+
+Cancels the request if it hasn't finished yet.
+
+```cpp
+void cancel() const
+```
+
 ### HttpInfo::isPaused()
 
 Checks if the request is paused by the proxy.
 
 ```cpp
 bool isPaused() const
+```
+
+### HttpInfo::isInProgress()
+
+Checks if the request is still in progress.
+
+```cpp
+bool isInProgress() const
+```
+
+### HttpInfo::isCompleted()
+
+Checks if the request has completed.
+
+```cpp
+bool isCompleted() const
+```
+
+### HttpInfo::isFaulty()
+
+Checks if the request returned an error.
+
+```cpp
+bool isFaulty() const
+```
+
+### HttpInfo::isCancelled()
+
+Checks if the request has been cancelled by either the proxy or the original requester.
+
+```cpp
+bool isCancelled() const
 ```
 
 ### HttpInfo::isRepeat()
@@ -150,7 +190,7 @@ std::string stringifyProtocol() const
 Stringifies the query string of the URL to a formatted JSON string.
 
 ```cpp
-std::string stringifyQuery() const
+std::string stringifyQuery(const bool raw = false) const
 ```
 
 ### HttpInfo::URL::getPortHost()
@@ -224,7 +264,7 @@ nlohmann::json getQuery() const
 Stringifies the headers of the request to a formatted JSON string.
 
 ```cpp
-std::string stringifyHeaders() const
+std::string stringifyHeaders(const bool raw = false) const
 ```
 
 ### HttpInfo::Request::getBodyContent()
@@ -232,7 +272,7 @@ std::string stringifyHeaders() const
 Gets the body contents of the request.
 
 ```cpp
-HttpInfo::HttpContent getBodyContent(const bool raw = false) const
+HttpInfo::HttpContent getBodyContent(const bool raw = true) const
 ```
 
 ### HttpInfo::Request::getURL()
@@ -266,7 +306,7 @@ enums::ContentType getContentType() const
 Stringifies the headers of the response to a formatted JSON string.
 
 ```cpp
-std::string stringifyHeaders() const
+std::string stringifyHeaders(const bool raw = false) const
 ```
 
 ### HttpInfo::Response::stringifyStatusCode()
@@ -287,7 +327,7 @@ std::string stringifyStatusCode() const
 Gets the response contents of the request.
 
 ```cpp
-HttpInfo::HttpContent getResponseContent(const bool raw = false) const
+HttpInfo::HttpContent getResponseContent(const bool raw = true) const
 ```
 
 ### HttpInfo::Response::received()
